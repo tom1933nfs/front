@@ -1,0 +1,88 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0e;
+  --ink: #f3efe9;
+  --muted: #a39996;
+  --line: rgba(243, 239, 233, 0.16);
+  --wax: #a33a4c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 Georgia, "Palatino Linotype", serif;
+}
+
+a { color: inherit; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.top a { text-decoration: none; font-family: "Segoe UI", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.82rem; }
+
+.sheet { width: min(880px, calc(100% - 2rem)); margin: 1.5rem auto 4rem; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; }
+
+.tabs button, .primary, .ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 2px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+.tabs button[aria-pressed="true"], .primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.stack { display: grid; gap: 0.9rem; }
+
+label { display: grid; gap: 0.25rem; font-family: "Segoe UI", sans-serif; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+input, textarea, select {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.65rem 0.7rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+textarea { min-height: 7rem; resize: vertical; }
+
+.check { display: flex; gap: 0.6rem; align-items: center; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ink); }
+
+.check input { width: auto; }
+
+.item { display: grid; gap: 0.7rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+.hint, .banner, #status { color: var(--muted); font-family: "Segoe UI", sans-serif; }
+
+.banner { border: 1px solid var(--line); border-left: 2px solid var(--wax); padding: 0.8rem 0.9rem; margin-bottom: 1rem; }
+
+.ghost { color: var(--ink); }
+
+h1 { font-weight: 500; font-size: 2rem; margin: 0 0 0.4rem; }
+
+h2 { font-size: 1.3rem; margin: 0.4rem 0; }
