@@ -30,12 +30,19 @@ body {
   margin: 0;
   background:
     radial-gradient(520px 360px at 18% 8%, rgba(163, 58, 76, 0.16), transparent 62%),
+    url("../assets/bg-pattern.png") 0 0 / 600px 340px repeat,
     var(--paper);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.65;
   overflow-x: clip;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-size: auto, 420px 238px, auto;
+  }
 }
 
 img {
