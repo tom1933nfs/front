@@ -252,7 +252,7 @@ function formField(id, label, type, options) {
 }
 
 function renderForm() {
-  return `<form id="zapis" class="panel" novalidate aria-labelledby="zapis-tytul"><h2 class="subhead" id="zapis-tytul">Zgłoszenie</h2>${formField("imie", "Imię i nazwisko", "text", { autocomplete: "name", maxlength: "80", required: true })}${formField("email", "E-mail", "email", { autocomplete: "email", maxlength: "120", required: true, inputmode: "email" })}${formField("miejscowosc", "Miejscowość", "text", { autocomplete: "address-level2", maxlength: "80" })}<div class="field"><label for="rola">W czym chcecie pomagać</label><select id="rola" name="rola" aria-required="true" aria-describedby="rola-error"><option value="">Wybierzcie</option><option>Spotkania</option><option>Pisma</option><option>Zaplecze spotkań</option><option>Jeszcze nie wiem</option></select><p id="rola-error" class="field-error"></p></div><div class="field"><label for="list">Kilka zdań o sobie</label><textarea id="list" name="list" maxlength="2000" aria-required="true" aria-describedby="list-error"></textarea><p id="list-error" class="field-error"></p></div><label class="check"><input id="zgoda" name="zgoda" type="checkbox" aria-describedby="zgoda-error"><span>Rozumiem, że to początek rozmowy, a nie automatyczne przyjęcie.</span></label><p id="zgoda-error" class="field-error"></p><button class="button" type="submit">Złóż zgłoszenie</button><p class="form-note">Nic nie zapisuje się na serwerze. Z pól powstaje wiadomość do wysłania pocztą.</p><div id="wynik" class="result" hidden tabindex="-1"><h3>Wiadomość gotowa</h3><p id="wynik-tekst" role="status"></p><textarea id="tresc-wiadomosci" readonly aria-label="Treść wiadomości"></textarea><div class="actions"><a id="otworz-poczte" class="button" hidden>Otwórz w poczcie</a><button type="button" class="button secondary" id="kopiuj">Skopiuj treść</button></div><p id="kopiuj-status" class="form-note" role="status"></p></div></form>`;
+  return `<form id="zapis" class="panel" novalidate aria-labelledby="zapis-tytul"><h2 class="subhead" id="zapis-tytul">Zgłoszenie</h2><div hidden aria-hidden="true"><label for="www">Tego pola nie wypełniajcie</label><input id="www" name="website" type="text" tabindex="-1" autocomplete="off"></div>${formField("imie", "Imię i nazwisko", "text", { autocomplete: "name", maxlength: "80", required: true })}${formField("email", "E-mail", "email", { autocomplete: "email", maxlength: "120", required: true, inputmode: "email" })}${formField("miejscowosc", "Miejscowość", "text", { autocomplete: "address-level2", maxlength: "80" })}<div class="field"><label for="rola">W czym chcecie pomagać</label><select id="rola" name="rola" aria-required="true" aria-describedby="rola-error"><option value="">Wybierzcie</option><option>Spotkania</option><option>Pisma</option><option>Zaplecze spotkań</option><option>Jeszcze nie wiem</option></select><p id="rola-error" class="field-error"></p></div><div class="field"><label for="list">Kilka zdań o sobie</label><textarea id="list" name="list" maxlength="2000" aria-required="true" aria-describedby="list-error"></textarea><p id="list-error" class="field-error"></p></div><label class="check"><input id="zgoda" name="zgoda" type="checkbox" aria-describedby="zgoda-error"><span>Rozumiem, że to początek rozmowy, a nie automatyczne przyjęcie.</span></label><p id="zgoda-error" class="field-error"></p><button class="button" type="submit">Złóż zgłoszenie</button><p class="form-note">Zgłoszenie trafia pocztą do osób prowadzących grupę. Strona nie zapisuje go u siebie.</p><div id="wynik" class="result" hidden tabindex="-1"><h3 id="wynik-tytul">Wiadomość gotowa</h3><p id="wynik-tekst" role="status"></p><textarea id="tresc-wiadomosci" readonly aria-label="Treść wiadomości"></textarea><div class="actions" id="wynik-akcje"><a id="otworz-poczte" class="button" hidden>Otwórz w poczcie</a><button type="button" class="button secondary" id="kopiuj">Skopiuj treść</button></div><p id="kopiuj-status" class="form-note" role="status"></p></div></form>`;
 }
 
 function renderRecruitment() {
@@ -518,18 +518,24 @@ function setFieldError(input, message) {
   if (error) error.textContent = message || "";
 }
 
-function fillResult(body) {
+function fillResult(body, lead = "") {
   const box = document.getElementById("wynik");
+  const title = document.getElementById("wynik-tytul");
+  const actions = document.getElementById("wynik-akcje");
   const text = document.getElementById("wynik-tekst");
   const area = document.getElementById("tresc-wiadomosci");
   const mail = document.getElementById("otworz-poczte");
   const status = document.getElementById("kopiuj-status");
   const email = String(SITE.contact?.email || "").trim();
   const ready = isEmailReady(email);
+  if (title) title.textContent = "Wiadomość gotowa";
+  if (actions) actions.hidden = false;
+  if (area) area.hidden = false;
   if (text) {
-    text.textContent = ready
+    const how = ready
       ? `Możecie otworzyć pocztę albo skopiować tekst i wysłać go na ${email}.`
       : "Poczta grupy nie jest jeszcze wpisana. Skopiujcie tekst i wyślijcie go, gdy adres będzie gotowy.";
+    text.textContent = lead ? `${lead} ${how}` : how;
   }
   if (area) area.value = body;
   if (status) status.textContent = "";
@@ -546,6 +552,38 @@ function fillResult(body) {
   if (box) {
     box.hidden = false;
     box.focus();
+  }
+}
+
+function showSent() {
+  const box = document.getElementById("wynik");
+  const title = document.getElementById("wynik-tytul");
+  const text = document.getElementById("wynik-tekst");
+  const area = document.getElementById("tresc-wiadomosci");
+  const actions = document.getElementById("wynik-akcje");
+  const status = document.getElementById("kopiuj-status");
+  if (title) title.textContent = "Zgłoszenie wysłane";
+  if (text) text.textContent = "Dziękujemy. Zgłoszenie dotarło do osób prowadzących grupę. Odpiszemy na podany adres e-mail.";
+  if (area) area.hidden = true;
+  if (actions) actions.hidden = true;
+  if (status) status.textContent = "";
+  if (box) {
+    box.hidden = false;
+    box.focus();
+  }
+}
+
+async function sendApplication(data) {
+  try {
+    const response = await fetch("/api/apply", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-NFS-Apply": "1" },
+      body: JSON.stringify(data),
+    });
+    if (response.ok) return "sent";
+    return response.status === 429 ? "limit" : "failed";
+  } catch (error) {
+    return "failed";
   }
 }
 
@@ -664,7 +702,7 @@ function bindForm() {
     input.addEventListener("input", clear);
     input.addEventListener("change", clear);
   });
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const imie = document.getElementById("imie");
     const email = document.getElementById("email");
@@ -696,6 +734,30 @@ function bindForm() {
       invalid.focus();
       return;
     }
+    const submit = form.querySelector('button[type="submit"]');
+    const trap = document.getElementById("www");
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Wysyłam…";
+    }
+    const outcome = await sendApplication({ ...data, website: trap ? trap.value : "" });
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = "Złóż zgłoszenie";
+    }
+    if (outcome === "sent") {
+      showSent();
+      [imie, email, place, message].forEach((input) => {
+        input.value = "";
+      });
+      role.value = "";
+      consent.checked = false;
+      return;
+    }
+    const lead =
+      outcome === "limit"
+        ? "Z tego adresu poszło już kilka zgłoszeń, spróbujcie za godzinę."
+        : "Nie udało się wysłać zgłoszenia automatycznie.";
     fillResult(
       [
         `Zgłoszenie do ${SITE.name}`,
@@ -707,6 +769,7 @@ function bindForm() {
         "",
         data.message,
       ].join("\n"),
+      lead,
     );
   });
   document.getElementById("kopiuj")?.addEventListener("click", () => {
