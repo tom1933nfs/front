@@ -1874,3 +1874,14 @@ dialog[open] {
 .site-header .topbar {
   background: #0a0a0a;
 }
+.site-header nav a[aria-current="page"],
+.site-header nav a.is-active,
+.site-header nav a.active {
+  border-bottom-color: #0a0a0a;
+  text-decoration-color: #0a0a0a;
+}
+.site-header nav a[aria-current="page"]::after,
+.site-header nav a.is-active::after,
+.site-header nav a.active::after {
+  background: #0a0a0a;
+}
