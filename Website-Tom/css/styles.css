@@ -1454,7 +1454,7 @@ h1,
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: conic-gradient(from -90deg, var(--wax) var(--scroll, 0%), rgba(243, 239, 233, 0.14) 0);
+  background: conic-gradient(from -90deg, #ffffff var(--scroll, 0%), rgba(243, 239, 233, 0.14) 0);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
   pointer-events: none;
