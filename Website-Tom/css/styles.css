@@ -1871,3 +1871,6 @@ dialog[open] {
 .site-header {
   background: #8c1028;
 }
+.site-header .topbar {
+  background: #0a0a0a;
+}
