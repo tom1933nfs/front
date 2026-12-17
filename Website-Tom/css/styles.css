@@ -1868,3 +1868,6 @@ dialog[open] {
     display: none;
   }
 }
+.site-header {
+  background: #8c1028;
+}
