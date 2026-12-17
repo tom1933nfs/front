@@ -1,4 +1,8 @@
 import { readJson, tooLarge } from "../lib/guard.js";
+import { LOGO_PNG_BASE64 } from "../lib/email-logo.js";
+
+const ORG_NAME = "Narodowy Front Społeczny";
+const SITE_URL = "https://natfrospo.org.pl";
 
 const hits = new Map();
 const LIMIT = 5;
@@ -63,7 +67,13 @@ function renderHtml({ name, email, place, role, message }) {
   const body = esc(message).replace(/\n/g, "<br>");
   return `<!doctype html><html lang="pl"><body style="margin:0;padding:24px;background:#f2efe8;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden">
-<tr><td style="background:#0e0d0e;color:#f6f1e7;padding:18px 24px;font-size:18px;font-weight:bold">Nowe zgłoszenie ze strony</td></tr>
+<tr><td style="background:#0e0d0e;padding:18px 24px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:14px;vertical-align:middle"><img src="cid:logo" width="56" height="56" alt="" style="display:block;border-radius:8px"></td>
+<td style="vertical-align:middle"><div style="color:#f6f1e7;font-size:19px;font-weight:bold;letter-spacing:0.3px">${ORG_NAME}</div>
+<div style="color:#b9b2a3;font-size:13px;margin-top:3px">Nowe zgłoszenie ze strony</div></td>
+</tr></table></td></tr>
+<tr><td style="height:3px;line-height:3px;font-size:0;background:#a33a4c">&nbsp;</td></tr>
 <tr><td style="padding:22px 24px 6px">
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
 ${row("Imię i nazwisko", `<strong>${esc(name)}</strong>`)}
@@ -73,7 +83,7 @@ ${row("Chce pomagać przy", esc(role))}
 </table></td></tr>
 <tr><td style="padding:10px 24px 24px"><div style="font-size:13px;color:#6b6b6b;margin:0 0 6px">Wiadomość</div>
 <div style="border-left:3px solid #b9b2a3;background:#faf8f3;padding:12px 16px;font-size:15px;line-height:1.55;color:#1a1a1a">${body}</div></td></tr>
-<tr><td style="padding:14px 24px;background:#f6f4ee;color:#6b6b6b;font-size:12px">Żeby odpisać, użyjcie przycisku Odpowiedz. Wiadomość trafi na adres osoby zgłaszającej.</td></tr>
+<tr><td style="padding:14px 24px;background:#f6f4ee;color:#6b6b6b;font-size:12px">Żeby odpisać, użyjcie przycisku Odpowiedz. Wiadomość trafi na adres osoby zgłaszającej.<br><span style="color:#8a8478">${ORG_NAME} · ${SITE_URL.replace("https://", "")}</span></td></tr>
 </table></body></html>`;
 }
 
@@ -163,6 +173,7 @@ export default async function handler(req, res) {
         subject: `Zgłoszenie — ${name}`,
         html: renderHtml({ name, email, place, role, message }),
         text,
+        attachments: [{ filename: "logo.png", content: LOGO_PNG_BASE64, content_id: "logo" }],
       }),
       signal: controller.signal,
     });
