@@ -1884,7 +1884,7 @@ dialog[open] {
   top: 0;
   width: 0;
   height: 2px;
-  background: #fffffff;
+  background: #ffffff;
   opacity: 0;
   pointer-events: none;
 }
