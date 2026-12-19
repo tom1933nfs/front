@@ -1,8 +1,3 @@
-/* Treści strony. Podmieniajcie teksty tutaj — układ bierze je sam.
-   Gdy nazwa, logo, slogan i hasło będą już wasze, ustawcie identityReady: true
-   oraz logo: "assets/logo.svg" (albo .png / .webp).
-   Zdjęcie galerii: image: "assets/spotkanie.jpg".
-   Przykładowe wpisy mają draft: true. Usuńcie je przed publikacją. */
 const SITE = {
   identityReady: true,
   name: "Narodowy Front Społeczny",
