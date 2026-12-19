@@ -4,7 +4,7 @@
    Zdjęcie galerii: image: "assets/spotkanie.jpg".
    Przykładowe wpisy mają draft: true. Usuńcie je przed publikacją. */
 const SITE = {
-  identityReady: false,
+  identityReady: true,
   name: "Narodowy Front Społeczny",
   logo: "assets/logo.png",
   logoAlt: "",
